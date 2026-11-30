@@ -2,7 +2,7 @@
 // so now we can access name, id, getName(), getId(), getBaseSalary(), setBaseSalary(), ar display() here
 public class Part_time_Employee extends Employee {
 
-    // child class has it's own Data
+    // child class has its own Data
     private int hours;
     private double Per_Hour_Rate;
 
@@ -31,13 +31,14 @@ public class Part_time_Employee extends Employee {
     }
     public void ST_Per_hour_Rate(double per_Hour_Rate) {
         if (per_Hour_Rate < 0)
-            throw new IllegalArgumentException("Hourly rate can't be negative");
+            throw new IllegalArgumentException("Per Hour Rate can't be negative");
 
         this.Per_Hour_Rate = per_Hour_Rate;
     }
 
+    // Overriding Because same method in the parent class named Employee
     @Override
-    public double calculateSalary() {
+    public double CalculateSL() {
         return hours * Per_Hour_Rate;
     }
 }
