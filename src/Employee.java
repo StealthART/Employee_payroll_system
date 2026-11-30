@@ -1,38 +1,49 @@
 public class Employee {
+    // private fields (hiding Employees Confidential Data)
+    // not accessible to other classes directly
     private String name;
     private int id;
-    private double baseSalary;
+    private double Basic_Salary;
 
-    public Employee(String name, int id, double baseSalary) {
+    // constructors
+    public Employee(String name, int id, double Basic_Salary) {
         this.name = name;
         this.id = id;
-        setBaseSalary(baseSalary);
-    }
 
-    public String getName() {
+        // checking whether it is negative or not
+        setBaseSalary(Basic_Salary);
+    }
+    // other classes can read values safely
+    // get method for name
+    public String Name() {
         return name;
     }
-
-    public int getId() {
+    // get method for ID
+    public int ID() {
         return id;
     }
-
-    public double getBaseSalary() {
-        return baseSalary;
+    // get method for base salary
+    public double Salary() {
+        return Basic_Salary;
     }
 
+    // constructor for Base Salary
     public void setBaseSalary(double baseSalary) {
         if (baseSalary < 0)
+            // Checking if the salary is negative or not
             throw new IllegalArgumentException("Salary can't be negative");
-
-        this.baseSalary = baseSalary;
+            // throw tells Java to stop execution right here
+        // so if negative this will be skipped
+        this.Basic_Salary = baseSalary;
     }
 
-    public double calculateSalary() {
-        return baseSalary;
+    public double CalculateSL() {
+        return Basic_Salary;
     }
 
-    public void display() {
-        System.out.println(id + " | " + name + " | Salary: " + calculateSalary());
+    public void displayInfo() {
+        System.out.println("ID: "+id);
+        System.out.println("Name: "+name);
+        System.out.println("Salary: "+CalculateSL());
     }
 }

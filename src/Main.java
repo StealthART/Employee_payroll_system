@@ -5,7 +5,7 @@ public class Main {
         ArrayList<Employee> staff = new ArrayList<>();
 
         staff.add(new FullTimeEmployee("Rahim", 1, 30000, 5000));
-        staff.add(new PartTimeEmployee("Karim", 2, 80, 250));
+        staff.add(new Part_time_Employee("Karim", 2, 80, 250));
         staff.add(new Manager("Sumi", 3, 50000, 10000, 8000));
 
         for (Employee e : staff) {
@@ -14,7 +14,7 @@ public class Main {
 
         // Validation demo
         try {
-            new PartTimeEmployee("Test", 4, -5, 250);
+            new Part_time_Employee("Test", 4, -5, 250);
         } catch (IllegalArgumentException ex) {
             System.out.println("Rejected invalid input: " + ex.getMessage());
         }
