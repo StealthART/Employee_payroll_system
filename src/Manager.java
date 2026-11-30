@@ -1,37 +1,39 @@
+// Another Child Class of Employee
 public class Manager extends Employee {
-    private double allowance;
-    private double bonus;
 
+    // private essentials of Manager Class
+    private double Allowance;
+    private double BONUS;
+
+    // constructor for Manager
     public Manager(String name, int id, double base, double allowance, double bonus) {
         super(name, id, base);
-        setAllowance(allowance);
-        setBonus(bonus);
+        ST_ALLOWANCE(allowance);
+        ST_BONUS(bonus);
     }
 
-    public double getAllowance() {
-        return allowance;
+    // Get methods for Allowance and Bonus
+    public double ALLOWANCE() {
+        return Allowance;
+    }
+    public double BONUS() {
+        return BONUS;
     }
 
-    public double getBonus() {
-        return bonus;
-    }
-
-    public void setAllowance(double allowance) {
+    // Setter methods for Allowance and Bonus
+    public void ST_ALLOWANCE(double allowance) {
         if (allowance < 0)
             throw new IllegalArgumentException("Allowance can't be negative");
-
-        this.allowance = allowance;
+        this.Allowance = allowance;
     }
-
-    public void setBonus(double bonus) {
-        if (bonus < 0)
+    public void ST_BONUS(double BONUS) {
+        if (BONUS < 0)
             throw new IllegalArgumentException("Bonus can't be negative");
-
-        this.bonus = bonus;
+        this.BONUS = BONUS;
     }
 
     @Override
-    public double calculateSalary() {
-        return getBaseSalary() + allowance + bonus;
+    public double CalculateSL() {
+        return Salary() + Allowance + BONUS;
     }
 }

@@ -11,7 +11,7 @@ public class Employee {
         this.id = id;
 
         // checking whether it is negative or not
-        setBaseSalary(Basic_Salary);
+        ST_Basic_Salary(Basic_Salary);
     }
     // other classes can read values safely
     // get method for name
@@ -28,7 +28,7 @@ public class Employee {
     }
 
     // constructor for Base Salary
-    public void setBaseSalary(double baseSalary) {
+    public void ST_Basic_Salary(double baseSalary) {
         if (baseSalary < 0)
             // Checking if the salary is negative or not
             throw new IllegalArgumentException("Salary can't be negative");
