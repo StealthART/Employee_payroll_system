@@ -18,7 +18,7 @@ public class FullTimeEmployee extends Employee {
     }
 
     @Override
-    public double calculateSalary() {
-        return getBaseSalary() + bonus;
+    public double CalculateSL() {
+        return Salary() + bonus;
     }
 }

@@ -41,6 +41,10 @@ public class Employee {
         return Basic_Salary;
     }
 
+    public void display() {
+        displayInfo();
+    }
+
     public void displayInfo() {
         System.out.println("ID: "+id);
         System.out.println("Name: "+name);
