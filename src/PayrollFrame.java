@@ -28,10 +28,14 @@ public class PayrollFrame extends JFrame {
     private final JTextField baseField = new JTextField(12);
     private final JTextField extraField = new JTextField(12);
     private final JTextField extraTwoField = new JTextField(12);
+    private final JTextField extraThreeField = new JTextField(12);
+    private final JTextField extraFourField = new JTextField(12);
     private final JComboBox<String> typeBox =
             new JComboBox<>(new String[]{"Full-time", "Part-time", "Manager"});
     private final JLabel extraLabel = new JLabel("Bonus");
     private final JLabel extraTwoLabel = new JLabel("Bonus");
+    private final JLabel extraThreeLabel = new JLabel("School allowance");
+    private final JLabel extraFourLabel = new JLabel("Rental allowance");
     private final DefaultTableModel tableModel = new DefaultTableModel(
             new Object[]{"ID", "Name", "Type", "Base / Hours", "Extra", "Net Salary"}, 0) {
         @Override
@@ -96,6 +100,8 @@ public class PayrollFrame extends JFrame {
         addField(form, c, "Base salary", baseField);
         addField(form, c, "Bonus", extraField, extraLabel);
         addField(form, c, "Manager bonus", extraTwoField, extraTwoLabel);
+        addField(form, c, "School allowance", extraThreeField, extraThreeLabel);
+        addField(form, c, "Rental allowance", extraFourField, extraFourLabel);
 
         JButton addButton = styledButton("Add employee", new Color(46, 164, 79));
         addButton.addActionListener(event -> addEmployee());
@@ -205,15 +211,22 @@ public class PayrollFrame extends JFrame {
         String type = (String) typeBox.getSelectedItem();
         boolean manager = "Manager".equals(type);
         boolean partTime = "Part-time".equals(type);
+        boolean fullTime = "Full-time".equals(type);
 
         if (partTime) {
             extraLabel.setText("Hours");
             extraTwoLabel.setText("Hourly rate");
+            extraThreeLabel.setText("Overtime hours");
+            extraFourLabel.setText("Overtime rate");
         } else {
             extraLabel.setText(manager ? "Allowance" : "Bonus");
-            extraTwoLabel.setText("Manager bonus");
+            extraTwoLabel.setText(manager ? "Manager bonus" : "School allowance");
+            extraThreeLabel.setText("Rental allowance");
+            extraFourLabel.setText("Medical allowance");
         }
-        extraTwoField.setEnabled(manager || partTime);
+        extraTwoField.setEnabled(manager || partTime || fullTime);
+        extraThreeField.setEnabled(partTime || fullTime);
+        extraFourField.setEnabled(partTime || fullTime);
         baseField.setEnabled(!partTime);
         baseField.setText(partTime ? "0" : baseField.getText());
     }
@@ -228,11 +241,16 @@ public class PayrollFrame extends JFrame {
             if ("Full-time".equals(type)) {
                 employee = new FullTimeEmployee(
                         name, id, parseDouble(baseField.getText(), "Base salary"),
-                        parseDouble(extraField.getText(), "Bonus"));
+                        parseOptionalDouble(extraField.getText(), "Bonus"),
+                        parseOptionalDouble(extraTwoField.getText(), "School allowance"),
+                        parseOptionalDouble(extraThreeField.getText(), "Rental allowance"),
+                        parseOptionalDouble(extraFourField.getText(), "Medical allowance"));
             } else if ("Part-time".equals(type)) {
                 employee = new Part_time_Employee(
                         name, id, Integer.parseInt(extraField.getText().trim()),
-                        parseDouble(extraTwoField.getText(), "Hourly rate"));
+                        parseDouble(extraTwoField.getText(), "Hourly rate"),
+                        parseOptionalInt(extraThreeField.getText(), "Overtime hours"),
+                        parseOptionalDouble(extraFourField.getText(), "Overtime rate"));
             } else {
                 employee = new Manager(
                         name, id, parseDouble(baseField.getText(), "Base salary"),
@@ -255,6 +273,18 @@ public class PayrollFrame extends JFrame {
             throw new NumberFormatException(fieldName);
         }
         return Double.parseDouble(value.trim());
+    }
+
+    private double parseOptionalDouble(String value, String fieldName) {
+        return value == null || value.trim().isEmpty()
+                ? 0
+                : parseDouble(value, fieldName);
+    }
+
+    private int parseOptionalInt(String value, String fieldName) {
+        return value == null || value.trim().isEmpty()
+                ? 0
+                : Integer.parseInt(value.trim());
     }
 
     private void removeSelected() {
@@ -286,11 +316,18 @@ public class PayrollFrame extends JFrame {
                 type = "Part-time";
                 baseOrHours = partTime.Hours_Getter() + " hours";
                 extra = currency.format(partTime.Per_Hour_Rate_Getter()) + "/hour";
+                if (partTime.Overtime_Hours_Getter() > 0) {
+                    extra += " + " + partTime.Overtime_Hours_Getter()
+                            + " OT hours x " + currency.format(partTime.Overtime_Rate_Getter());
+                }
             } else {
                 FullTimeEmployee fullTime = (FullTimeEmployee) employee;
                 type = "Full-time";
                 baseOrHours = currency.format(fullTime.Salary());
-                extra = currency.format(fullTime.getBonus());
+                extra = "Bonus " + currency.format(fullTime.getBonus())
+                        + ", School " + currency.format(fullTime.getSchoolAllowance())
+                        + ", Rental " + currency.format(fullTime.getRentalAllowance())
+                        + ", Medical " + currency.format(fullTime.getMedicalAllowance());
             }
             double salary = employee.CalculateSL();
             total += salary;
@@ -308,6 +345,8 @@ public class PayrollFrame extends JFrame {
         baseField.setText("");
         extraField.setText("");
         extraTwoField.setText("");
+        extraThreeField.setText("");
+        extraFourField.setText("");
         nameField.requestFocus();
     }
 
